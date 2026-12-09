@@ -1,3 +1,5 @@
+const fs = require("fs");
+const path = require("path");
 const { eleventyImageTransformPlugin } = require("@11ty/eleventy-img");
 
 module.exports = function (eleventyConfig) {
@@ -21,6 +23,16 @@ module.exports = function (eleventyConfig) {
   // Function builds, filters, and sorts an events collection
   function buildEvents(collectionApi) {
     let events = collectionApi.getFilteredByGlob("./src/events/*.md");
+
+    // Force case-sensitivity for event images:
+    // otherwise Windows/Mac builds succeed but deploy (from Linux) fails
+    for (const { data, inputPath } of events) {
+      if (!data.image) continue;
+      const dir = path.join("src", path.dirname(data.image));
+      if (!fs.readdirSync(dir).includes(path.basename(data.image))) {
+        throw new Error(`${inputPath}: image "${data.image}" not found (filename case must match)`);
+      }
+    }
     
     // For production, filter out draft/test events
     if (isProd) {
