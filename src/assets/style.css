@@ -221,6 +221,16 @@ footer a:hover {
   margin-top: 0.5rem;
 }
 
+/* responsive embeds (e.g. YouTube): override the iframe's fixed width/height attrs */
+.event-description iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  margin-top: 0.5rem;
+}
+
 .event-button {
   display: inline-block;
   margin-top: 1rem;
