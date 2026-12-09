@@ -1,5 +1,26 @@
 <script src="/assets/popup.js" defer></script>
 <script>
+const VIDEO_SELECTOR = 'iframe[src*="youtube.com/embed"]';
+
+// The next expand will autoplay a video (only the first expand does).
+function willAutoplay(wrap) {
+  return !wrap.dataset.played && !!wrap.querySelector(VIDEO_SELECTOR);
+}
+
+function collapsedLabel(wrap) {
+  return willAutoplay(wrap) ? 'Show more (video plays with sound)' : 'Show more';
+}
+
+// Play YouTube embed in the card with autoplay on, optionally muted
+function autoplayVideos(wrap, muted) {
+  wrap.querySelectorAll(VIDEO_SELECTOR).forEach((f) => {
+    const u = new URL(f.src);
+    u.searchParams.set('autoplay', '1');
+    if (muted) u.searchParams.set('mute', '1');
+    f.src = u.href;
+  });
+}
+
 function checkOverflow() {
   document.querySelectorAll('.event-description-wrap').forEach((wrap) => {
     const desc = wrap.querySelector('.event-description');
@@ -9,10 +30,15 @@ function checkOverflow() {
     if (desc.scrollHeight > desc.clientHeight + 4) {
       wrap.classList.add('has-overflow');
       btn.style.display = 'inline-block';
+      btn.textContent = collapsedLabel(wrap);
       wrap.dataset.checked = 'true';
       btn.addEventListener('click', () => {
         const expanded = wrap.classList.toggle('expanded');
-        btn.textContent = expanded ? 'Show less' : 'Show more';
+        if (expanded && willAutoplay(wrap)) {
+          autoplayVideos(wrap, false);
+          wrap.dataset.played = 'true';
+        }
+        btn.textContent = expanded ? 'Show less' : collapsedLabel(wrap);
       });
     }
   });
