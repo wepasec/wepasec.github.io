@@ -21,6 +21,38 @@ function autoplayVideos(wrap, muted) {
   });
 }
 
+// showFullDescription events have no "Show more" click to start the video, so
+// autoplay it muted on load and put an unmute button directly underneath.
+function setupFullDescriptionVideos() {
+  document.querySelectorAll('.event-description-wrap.full').forEach((wrap) => {
+    wrap.querySelectorAll(VIDEO_SELECTOR).forEach((f) => {
+      const u = new URL(f.src);
+      u.searchParams.set('autoplay', '1');
+      u.searchParams.set('mute', '1');
+      u.searchParams.set('enablejsapi', '1'); // lets us unmute via postMessage
+      f.src = u.href;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'event-video-unmute';
+      btn.textContent = '(click here for sound!)';
+      btn.addEventListener('click', () => {
+        f.contentWindow.postMessage(
+          JSON.stringify({ event: 'command', func: 'unMute', args: [] }),
+          u.origin
+        );
+        f.contentWindow.postMessage(
+          JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
+          u.origin
+        );
+        btn.remove();
+      });
+      f.insertAdjacentElement('afterend', btn);
+    });
+  });
+}
+setupFullDescriptionVideos();
+
 function checkOverflow() {
   document.querySelectorAll('.event-description-wrap').forEach((wrap) => {
     const desc = wrap.querySelector('.event-description');

@@ -221,6 +221,18 @@ footer a:hover {
   display: none; /* JS reveals this only if content actually overflows */
 }
 
+.event-video-unmute {
+  display: block;
+  background: none;
+  border: none;
+  color: #e63946;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 4px 0;
+  margin-top: 4px;
+}
+
 .event-description p{
   margin-top: 0.5rem;
 }
