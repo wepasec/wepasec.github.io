@@ -18,9 +18,12 @@
     {%- endif -%}
 
     {%- if event.content and event.data.upcoming -%}
-    <div class="event-description-wrap">
+    {#- showFullDescription: true in front matter skips collapsing (data-checked makes the overflow script ignore it) -#}
+    <div class="event-description-wrap{% if event.data.showFullDescription %} full{% endif %}"{% if event.data.showFullDescription %} data-checked="true"{% endif %}>
     <div class="event-description">{{ event.content | safe }}</div>
+    {%- if not event.data.showFullDescription %}
     <button class="event-description-toggle" type="button">Show more</button>
+    {%- endif %}
     </div>
     {%- endif -%}
     

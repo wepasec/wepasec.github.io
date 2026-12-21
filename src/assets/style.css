@@ -190,6 +190,10 @@ footer a:hover {
   position: relative;
 }
 
+.event-description-wrap.full .event-description {
+  max-height: none;
+}
+
 .event-description-wrap.expanded .event-description {
   max-height: 2000px;
 }
