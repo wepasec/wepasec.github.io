@@ -55,10 +55,21 @@ canvas {
   display: block;
 }
 
+/* The home canvas runs past the bottom of the screen by the height of the header. Without this, a swipe could scroll the header away, and drags on the canvas don't scroll it back. */
+html:has(#canvas-secret) {
+  overflow: hidden;
+}
+
+/* A drag on the particles draws with them, so it must not scroll the page, select text or flash the browser's tap highlight. */
 #canvas-secret {
   display: block;
   width: 100vw;
   height: 100vh;
+  touch-action: pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 #header-row {
